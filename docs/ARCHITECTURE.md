@@ -290,9 +290,23 @@ total = Σ w_d · score_d   (d ∈ curiosity, relevance, novelty, emotional_appe
 
 - `integrations/hasdata_mcp/`: MCP client (official `mcp` Python SDK, streamable HTTP) to HasData's hosted
   Instagram MCP server, authenticated with the HasData API key in the `x-api-key` header.
-  **VERIFY (Stage 3):** endpoint URL (`https://mcp.hasdata.com/...?apis=instagram` per public listings) and
-  the exact tool names/arguments — the client discovers tools at runtime via `list_tools` and the adapter maps
-  them; nothing is hard-coded until confirmed with a live call.
+- **Confirmed 2026-12-08 by live `initialize` + `tools/list`:** endpoint
+  `https://mcp.hasdata.com/mcp?apis=instagram` (server `hasdata-mcp-api-server` 1.0.0, protocol
+  `2025-06-18`, responses as SSE). Listing tools needs no key; calling a tool needs `x-api-key`.
+  Tools exposed (7):
+
+  | Tool | Required args | Optional args | Use in research |
+  |---|---|---|---|
+  | `hasdata_instagram_reels_getInstagramReels` | `handle` | `limit` (≤12), `nextPageToken` | competitor Reels + metrics |
+  | `hasdata_instagram_posts_getInstagramPosts` | `handle` | `limit` (≤12), `nextPageToken` | captions, hashtags |
+  | `hasdata_instagram_profile_getInstagramProfile` | `handle` | — | follower counts, account context |
+  | `hasdata_instagram_popular_getInstagramPopular` | `keyword` | `nextPageToken` | popular Reels per keyword/hashtag |
+  | `hasdata_instagram_trending_getInstagramTrending` | — | — | logged-out popular/explore sections |
+  | `hasdata_instagram_comments_getInstagramComments` | `url` | `nextPageToken`, `includeMusic` | audience questions (aggregate only) |
+  | `hasdata_instagram_location_getInstagramLocation` | `locationId` or `url` | — | not used initially |
+
+  **VERIFY (Stage 3):** response fields (which metrics are present per Reel) and credit cost per call —
+  pending a successful authenticated call.
 - Behind an interface `InstagramResearchSource` so a REST client or another provider can replace it.
 - **Budget**: `RESEARCH_MONTHLY_CREDIT_LIMIT` and per-run limit. Each call reserves estimated credits first.
 - **Cache**: request fingerprint (tool + normalised args) → `research_sources` with TTL (profiles 24 h,
