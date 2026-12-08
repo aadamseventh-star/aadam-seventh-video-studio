@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+.next/
+frontend/out/
+
+# Media / runtime
+media/
+renders/
+*.mp4
+*.mov
+*.wav
+*.mp3
+!tests/fixtures/**
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

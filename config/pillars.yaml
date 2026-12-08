@@ -1,0 +1,67 @@
+# Content pillars. Editable; the dashboard can enable/disable pillars at runtime.
+# `voice` guides the scriptwriter; `max_per_day` limits how many of the day's Reels one pillar may take.
+editorial_identity:
+  name: "Curious Minds"            # working name; change freely
+  promise: "One surprising, verified idea in under a minute."
+  tone: "Confident, warm, precise. Plain international English. No hype words, no filler intros."
+
+pillars:
+  - key: science
+    name: Science and Curiosity
+    max_per_day: 2
+    voice: "Wonder backed by evidence; vivid scale comparisons."
+    sub_topics:
+      - Space and astronomy
+      - Human body and brain
+      - Animal intelligence
+      - Natural phenomena
+      - Scientific mysteries
+      - Extraordinary facts
+
+  - key: ai_tech
+    name: Artificial Intelligence and Technology
+    max_per_day: 2
+    voice: "Clear explanations of how things work; no speculation presented as fact."
+    sub_topics:
+      - AI developments
+      - AI agents
+      - Future technology
+      - Robotics
+      - Computers
+      - Emerging inventions
+
+  - key: economics
+    name: Economics and Business
+    max_per_day: 2
+    voice: "Explain the mechanism behind the money; educational, never investment advice."
+    sub_topics:
+      - Global economics
+      - Money and financial systems
+      - Business models
+      - Billion-dollar industries
+      - Consumer psychology
+      - Markets and economic history
+
+  - key: engineering_history
+    name: Engineering and History
+    max_per_day: 2
+    voice: "Story-driven; stakes, constraints, and the clever solution."
+    sub_topics:
+      - Megastructures
+      - Engineering failures
+      - Aircraft and ships
+      - Infrastructure
+      - Historical inventions
+      - Ancient civilisations
+
+  - key: psychology
+    name: Psychology and Human Behaviour
+    max_per_day: 2
+    voice: "Relatable everyday hooks; cite the actual study; label hypotheticals."
+    sub_topics:
+      - Cognitive biases
+      - Human behaviour
+      - Psychology experiments
+      - Decision-making
+      - Social phenomena
+      - Thought-provoking hypothetical scenarios

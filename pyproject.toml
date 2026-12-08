@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "instagram-growth-engine"
+version = "0.1.0"
+description = "Autonomous research, production, publishing and analytics platform for Instagram Reels"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "PyYAML>=6.0",
+    "structlog>=24.1",
+]
+
+[project.optional-dependencies]
+# Added stage by stage; kept here so the target stack is visible from Stage 1.
+api = ["fastapi>=0.115", "uvicorn[standard]>=0.30", "argon2-cffi>=23.1"]
+db = ["SQLAlchemy>=2.0", "alembic>=1.13", "psycopg[binary]>=3.2"]
+worker = ["celery[redis]>=5.4", "redis>=5.0"]
+ai = ["anthropic>=0.70", "mcp>=1.0"]
+dev = ["pytest>=8.0", "ruff>=0.6", "mypy>=1.10", "types-PyYAML"]
+
+[tool.setuptools.packages.find]
+include = [
+    "backend*", "agents*", "integrations*", "research_engine*", "video_engine*",
+    "publishing*", "analytics*", "scheduler*", "database*",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM"]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["backend", "publishing"]
